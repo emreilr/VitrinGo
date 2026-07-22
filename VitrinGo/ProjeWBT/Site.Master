@@ -1,0 +1,235 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.master.cs" Inherits="ProjeWBT.SiteMaster" %>
+
+<!DOCTYPE html>
+
+<html lang="en">
+<head runat="server">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%: Page.Title %> - ClassifiedsWBT Platform</title>
+
+    <asp:PlaceHolder runat="server">
+        <%: Scripts.Render("~/bundles/modernizr") %>
+    </asp:PlaceHolder>
+
+    <webopt:bundlereference runat="server" path="~/Content/css" />
+    <link href="~/favicon.ico" rel="shortcut icon" type="image/x-icon" />
+    
+    <!-- FontAwesome 6 CDN for modern icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+    
+    <!-- Google AdSense client script (Required for production) -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1234567890123456" crossorigin="anonymous"></script>
+</head>
+<body>
+    <form runat="server">
+        <asp:ScriptManager runat="server">
+            <Scripts>
+                <asp:ScriptReference Name="MsAjaxBundle" />
+                <asp:ScriptReference Name="jquery" />
+                <asp:ScriptReference Name="WebForms.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebForms.js" />
+                <asp:ScriptReference Name="WebUIValidation.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebUIValidation.js" />
+                <asp:ScriptReference Name="MenuStandards.js" Assembly="System.Web" Path="~/Scripts/WebForms/MenuStandards.js" />
+                <asp:ScriptReference Name="GridView.js" Assembly="System.Web" Path="~/Scripts/WebForms/GridView.js" />
+                <asp:ScriptReference Name="DetailsView.js" Assembly="System.Web" Path="~/Scripts/WebForms/DetailsView.js" />
+                <asp:ScriptReference Name="TreeView.js" Assembly="System.Web" Path="~/Scripts/WebForms/TreeView.js" />
+                <asp:ScriptReference Name="WebParts.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebParts.js" />
+                <asp:ScriptReference Name="Focus.js" Assembly="System.Web" Path="~/Scripts/WebForms/Focus.js" />
+                <asp:ScriptReference Name="WebFormsBundle" />
+            </Scripts>
+        </asp:ScriptManager>
+
+        <!-- Desktop/Tablet Header -->
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+            <div class="container">
+                <a class="navbar-brand" runat="server" href="~/">
+                    <i class="fa-solid fa-layer-group text-warning"></i> Classifieds<span>WBT</span>
+                </a>
+                
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarContent">
+                    <div class="d-none d-lg-flex mx-auto w-50">
+                        <div class="input-group w-100" style="position: relative;">
+                            <span class="input-group-text bg-white border-0" style="border-radius: 50px 0 0 50px;"><i class="fa-solid fa-magnifying-glass text-muted"></i></span>
+                            <input type="text" id="headerSearchInput" class="form-control border-0" placeholder="Search by keyword, ad ID, or category..." style="border-radius: 0 50px 50px 0; outline: none; box-shadow: none;" />
+                        </div>
+                    </div>
+
+                    <ul class="navbar-nav ms-auto align-items-center gap-2">
+                        <li class="nav-item">
+                            <a class="nav-link" runat="server" href="~/"><i class="fa-solid fa-house"></i> Home</a>
+                        </li>
+                        
+                        <% if (Session["UserId"] == null) { %>
+                            <li class="nav-item">
+                                <a class="nav-link" runat="server" href="~/Login"><i class="fa-solid fa-user-lock"></i> Sign In</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" runat="server" href="~/Register"><i class="fa-solid fa-user-plus"></i> Sign Up</a>
+                            </li>
+                        <% } else { %>
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <i class="fa-solid fa-circle-user text-warning"></i> <%: Session["Username"] %>
+                                </a>
+                                <ul class="dropdown-menu dropdown-menu-end shadow border-0" aria-labelledby="userDropdown" style="border-radius: 12px; margin-top: 10px;">
+                                    <li><a class="dropdown-item py-2" runat="server" href="~/AddAd"><i class="fa-solid fa-plus-circle text-muted me-2"></i> Post Ad</a></li>
+                                    <li><a class="dropdown-item py-2" runat="server" href="~/MyOrders"><i class="fa-solid fa-receipt text-muted me-2"></i> My Orders</a></li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li>
+                                        <asp:LinkButton ID="lnkLogout" runat="server" OnClick="lnkLogout_Click" CssClass="dropdown-item py-2 text-danger">
+                                            <i class="fa-solid fa-sign-out-alt me-2"></i> Logout
+                                        </asp:LinkButton>
+                                    </li>
+                                </ul>
+                            </li>
+                        <% } %>
+
+                        <li class="nav-item ms-lg-2">
+                            <a class="btn btn-post-ad btn-sm" runat="server" href="~/AddAd">
+                                <i class="fa-solid fa-plus-circle"></i> Post Free Ad
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Top Banner Ad Space -->
+        <div class="container mt-3">
+            <div class="ad-banner-wrapper">
+                <div class="ad-banner ad-banner-728">
+                    <!-- Google AdSense Code -->
+                    <ins class="adsbygoogle"
+                         style="display:block"
+                         data-ad-client="ca-pub-1234567890123456"
+                         data-ad-slot="1000000001"
+                         data-ad-format="auto"
+                         data-full-width-responsive="true"></ins>
+                    <script>
+                         (adsbygoogle = window.adsbygoogle || []).push({});
+                    </script>
+
+                    <!-- Local Fake Ad Fallback (Visible locally) -->
+                    <a href="AddAd.aspx" class="local-ad-fallback local-ad-fallback-728" style="background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);">
+                        <div class="local-ad-content">
+                            <i class="fa-solid fa-bullhorn local-ad-icon" style="color: #fef08a;"></i>
+                            <div class="local-ad-text">
+                                <h5 class="local-ad-title">Post Your Listing For Free!</h5>
+                                <p class="local-ad-desc">Reach thousands of active buyers on ClassifiedsWBT. Instant publication.</p>
+                            </div>
+                        </div>
+                        <span class="local-ad-btn">Post Free Ad</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content Area -->
+        <div class="container body-content">
+            <asp:ContentPlaceHolder ID="MainContent" runat="server">
+            </asp:ContentPlaceHolder>
+            
+            <!-- Bottom Banner Ad Space -->
+            <div class="ad-banner-wrapper mt-4">
+                <div class="ad-banner ad-banner-728">
+                    <!-- Google AdSense Code -->
+                    <ins class="adsbygoogle"
+                         style="display:block"
+                         data-ad-client="ca-pub-1234567890123456"
+                         data-ad-slot="1000000002"
+                         data-ad-format="auto"
+                         data-full-width-responsive="true"></ins>
+                    <script>
+                         (adsbygoogle = window.adsbygoogle || []).push({});
+                    </script>
+
+                    <!-- Local Fake Ad Fallback (Visible locally) -->
+                    <a href="Default.aspx?search=Toyota" class="local-ad-fallback local-ad-fallback-728" style="background: linear-gradient(135deg, #10b981 0%, #047857 100%);">
+                        <div class="local-ad-content">
+                            <i class="fa-solid fa-car local-ad-icon" style="color: #a7f3d0;"></i>
+                            <div class="local-ad-text">
+                                <h5 class="local-ad-title">Looking for a New Ride?</h5>
+                                <p class="local-ad-desc">Explore hundreds of certified pre-owned and new cars in your city.</p>
+                            </div>
+                        </div>
+                        <span class="local-ad-btn">Explore Cars</span>
+                    </a>
+                </div>
+            </div>
+
+            <hr />
+            <footer class="text-center text-md-start py-4">
+                <div class="row">
+                    <div class="col-md-6 mb-3 mb-md-0">
+                        <p class="mb-0 text-muted">&copy; <%: DateTime.Now.Year %> - <strong>ClassifiedsWBT</strong>. All Rights Reserved.</p>
+                    </div>
+                    <div class="col-md-6 text-md-end">
+                        <a href="#" class="text-decoration-none text-muted me-3">Terms of Use</a>
+                        <a href="#" class="text-decoration-none text-muted me-3">Privacy Policy</a>
+                        <a href="#" class="text-decoration-none text-muted">Support</a>
+                    </div>
+                </div>
+            </footer>
+        </div>
+
+        <!-- Mobile Sticky Bottom Navigation -->
+        <div class="bottom-nav">
+            <a href="/" class="bottom-nav-item active">
+                <i class="fa-solid fa-house"></i>
+                <span>Home</span>
+            </a>
+            <a href="/#categories" class="bottom-nav-item">
+                <i class="fa-solid fa-list"></i>
+                <span>Categories</span>
+            </a>
+            <a href="/AddAd" class="bottom-nav-item bottom-nav-post">
+                <i class="fa-solid fa-plus"></i>
+            </a>
+            <a href="/#search" class="bottom-nav-item">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <span>Search</span>
+            </a>
+            <% if (Session["UserId"] == null) { %>
+                <a href="/Login" class="bottom-nav-item">
+                    <i class="fa-solid fa-user"></i>
+                    <span>Login</span>
+                </a>
+            <% } else { %>
+                <a href="/MyOrders" class="bottom-nav-item">
+                    <i class="fa-solid fa-receipt"></i>
+                    <span>Orders</span>
+                </a>
+            <% } %>
+        </div>
+    </form>
+
+    <asp:PlaceHolder runat="server">
+        <%: Scripts.Render("~/Scripts/bootstrap.bundle.min.js") %>
+    </asp:PlaceHolder>
+    <script type="text/javascript">
+        // Localhost detection for showing local fallback advertisements
+        (function() {
+            var host = window.location.hostname;
+            if (host === "localhost" || host === "127.0.0.1" || host === "" || host.startsWith("192.168.") || host.startsWith("10.") || host.startsWith("172.")) {
+                document.body.classList.add("is-local");
+            }
+        })();
+
+        // Header Search navigation trigger (demo search)
+        document.getElementById('headerSearchInput')?.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                var query = this.value;
+                if (query.trim() !== '') {
+                    window.location.href = '/?search=' + encodeURIComponent(query);
+                }
+            }
+        });
+    </script>
+</body>
+</html>
