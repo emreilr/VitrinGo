@@ -233,32 +233,6 @@ Use any of the following pre-seeded test accounts to explore user and admin capa
 
 ---
 
-## 🚀 Pushing to GitHub
-
-Run these commands inside your local project root directory to push your repository to GitHub:
-
-```bash
-# 1. Initialize local repository
-git init
-
-# 2. Stage files (.gitignore excludes temporary VS build files)
-git add .
-
-# 3. Create initial commit
-git commit -m "feat: initial commit of ProjeWBT marketplace platform"
-
-# 4. Rename main branch
-git branch -M main
-
-# 5. Add remote GitHub origin
-git remote add origin https://github.com/YOUR_USERNAME/ProjeWBT.git
-
-# 6. Push to remote
-git push -u origin main
-```
-
----
-
 ## 📄 License
 
 This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) file for details.
